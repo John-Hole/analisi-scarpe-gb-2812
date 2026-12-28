@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Confronto Appoggio Scarpe — 28 Dic 2026</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M8 22h16v3H8zM9 19l4-8 3 4 4-6 3 10z' fill='%2360a5fa'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">MAX SHOCK</span>
+        <div>
+          <h1>Analisi Appoggio Scarpe</h1>
+          <p class="brand-sub">5 scarpe • 5 appoggi chiave ciascuna (3 SX ★ + 2 DX) • foto pure senza assi</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="segmented" role="group" aria-label="Filtro piede">
+          <button type="button" class="seg-btn is-active" data-foot="ALL">SX + DX</button>
+          <button type="button" class="seg-btn" data-foot="SX">Solo SX ★</button>
+          <button type="button" class="seg-btn" data-foot="DX">Solo DX</button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Inquadratura">
+          <button type="button" class="seg-btn is-active" data-crop="zoom">Zoom tallone</button>
+          <button type="button" class="seg-btn" data-crop="wide">Vista ampia</button>
+        </div>
+
+        <a class="btn-outline" href="Analisi_Appoggio_Scarpe_MAX_SHOCK.pdf" download>Scarica PDF</a>
+        <button type="button" class="btn-outline" id="btn-rename">Rinomina scarpe</button>
+      </div>
+    </div>
+
+    <nav class="navtabs" aria-label="Viste">
+      <button type="button" class="tab-btn is-active" data-view="overview">Panoramica</button>
+      <button type="button" class="tab-btn" data-view="compare">Confronto 1 vs 1</button>
+      <span class="tab-divider" aria-hidden="true"></span>
+      <div id="shoe-tabs" class="shoe-tabs"></div>
+    </nav>
+  </header>
+
+  <main id="app-main" class="container"></main>
+
+  <!-- Native modal Lightbox (modern-web-guidance compliant) -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lb-title">
+    <div class="lb-shell">
+      <div class="lb-header">
+        <div>
+          <h2 id="lb-title">Appoggio</h2>
+          <p id="lb-sub" class="lb-sub"></p>
+        </div>
+        <div class="lb-head-actions">
+          <a id="lb-video" class="btn-outline btn-sm" target="_blank" rel="noopener">Video originale</a>
+          <form method="dialog">
+            <button type="submit" class="btn-close" aria-label="Chiudi">Chiudi ✕</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="lb-stage">
+        <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Appoggio precedente">‹</button>
+        <img id="lb-img" alt="Fotogramma appoggio ad alta risoluzione" />
+        <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Appoggio successivo">›</button>
+      </div>
+
+      <div class="lb-controls">
+        <div class="segmented" role="group" aria-label="Modalità foto">
+          <button type="button" class="seg-btn" id="lb-crop-zoom">Zoom tallone</button>
+          <button type="button" class="seg-btn" id="lb-crop-wide">Vista ampia</button>
+        </div>
+
+        <div class="slowmo-box">
+          <button type="button" class="btn-sm btn-ghost" id="lb-play">▶ Rallentatore</button>
+          <span class="slowmo-label" id="lb-phase">0.00s · MAX SHOCK</span>
+          <button type="button" class="btn-sm btn-outline" id="lb-step-back" aria-label="1 frame indietro">−1f</button>
+          <input type="range" id="lb-slider" min="0" max="12" step="1" value="6" aria-label="Scorri il tempo in secondi attorno al max shock" />
+          <button type="button" class="btn-sm btn-outline" id="lb-step-fwd" aria-label="1 frame avanti">+1f</button>
+          <div class="slowmo-ticks">
+            <span>−0.20s</span><span>−0.10s</span><strong>0.00s MAX</strong><span>+0.10s</span><span>+0.20s</span>
+          </div>
+        </div>
+      </div>
+
+      <p id="lb-note" class="lb-note"></p>
+    </div>
+  </dialog>
+
+  <!-- Native modal Rename Shoes -->
+  <dialog id="rename-dialog" closedby="any" aria-labelledby="rn-title">
+    <form method="dialog" class="rn-shell" id="rename-form">
+      <div class="rn-header">
+        <h2 id="rn-title">Modifica nomi scarpe</h2>
+        <button type="submit" value="cancel" class="btn-close" aria-label="Chiudi">✕</button>
+      </div>
+      <p class="rn-help">Scrivi qui i modelli esatti (es. <em>Brooks Adrenaline GTS 26</em>). I nomi vengono salvati nel browser e aggiornano subito tutto il sito.</p>
+      <div id="rn-fields" class="rn-fields"></div>
+      <div class="rn-actions">
+        <button type="button" class="btn-ghost" id="rn-reset">Ripristina default</button>
+        <div class="rn-actions-right">
+          <button type="submit" value="cancel" class="btn-outline">Annulla</button>
+          <button type="submit" value="save" class="btn-primary" autofocus>Salva nomi</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <span>Analisi visiva su video tapis roulant 1080×1920 • 28 Dicembre 2026 • Focus principale: <strong>Piede Sinistro (SX ★)</strong></span>
+    <span>Foto pure senza assi né marcatori grafici — ogni frame è centrato sul picco di carico (<em>0.00s · MAX</em>) e scorribile fino a ±0.20s (13 frame consecutivi).</span>
+  </footer>
+
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
