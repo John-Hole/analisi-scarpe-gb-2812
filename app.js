@@ -56,6 +56,9 @@
   function shoeName(shoe) {
     return (state.customNames[shoe.id] || '').trim() || shoe.name;
   }
+  function shortShoeName(shoe) {
+    return shoeName(shoe).replace(/\s*\(da confermare\)\s*/i, '');
+  }
   function tabShoeName(shoe) {
     if (state.customNames[shoe.id]) return shortShoeName(shoe);
     return shoe.short_name || shortShoeName(shoe).replace(/^Scarpa\s+/i, '').replace(/^Nike\s+/i, '');
