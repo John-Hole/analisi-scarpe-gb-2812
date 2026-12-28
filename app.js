@@ -1,6 +1,6 @@
 (() => {
   const DATA = window.GAIT_DATA;
-  const STORAGE_KEY = 'gait_shoe_names_v1';
+  const STORAGE_KEY = 'gait_shoe_names_v2';
   const CENTER_IDX = Number.isInteger(DATA.seq_center) ? DATA.seq_center : 2;
   const MAX_IDX_SEQ = (DATA.seq_offsets ? DATA.seq_offsets.length : 5) - 1;
 
@@ -56,8 +56,9 @@
   function shoeName(shoe) {
     return (state.customNames[shoe.id] || '').trim() || shoe.name;
   }
-  function shortShoeName(shoe) {
-    return shoeName(shoe).replace(/\s*\(da confermare\)\s*/i, '');
+  function tabShoeName(shoe) {
+    if (state.customNames[shoe.id]) return shortShoeName(shoe);
+    return shoe.short_name || shortShoeName(shoe).replace(/^Scarpa\s+/i, '').replace(/^Nike\s+/i, '');
   }
   function rankClass(rank) {
     if (rank <= 2) return 'rank-ok';
@@ -93,7 +94,7 @@
     wrap.innerHTML = DATA.shoes.map((s, i) => `
       <button type="button" class="tab-btn ${state.view === s.id ? 'is-active' : ''}" data-view="${s.id}">
         <span class="dot" style="background:${s.accent}"></span>
-        V${i + 1} · ${escHtml(shortShoeName(s).replace(/^Scarpa\s+/i, '').replace(/^Nike\s+/i, ''))}
+        V${i + 1} · ${escHtml(tabShoeName(s))}
       </button>
     `).join('');
 
@@ -175,7 +176,7 @@
         <div class="section-head">
           <div>
             <h2>Confronto diretto al <em>Max Shock</em> (foto pure, zero assi)</h2>
-            <p>Ordinate da sinistra a destra per stabilità visiva sul <strong>piede sinistro (SX ★)</strong>. Clicca qualsiasi foto per ingrandirla e scorrere i 5 frame consecutivi al rallentatore.</p>
+            <p>Ordinate da sinistra a destra per stabilità visiva sul <strong>piede sinistro (SX ★)</strong>. Clicca qualsiasi foto per ingrandirla e scorrere i 13 frame consecutivi (±0.20s) al rallentatore.</p>
           </div>
           <button type="button" class="btn-primary" id="cta-compare">Apri Confronto 1 vs 1 →</button>
         </div>
@@ -187,7 +188,7 @@
         <div class="section-head">
           <div>
             <h2>Riassunto delle 5 scarpe</h2>
-            <p>Solo osservazioni visive pulite ricavate dai fotogrammi al massimo carico (<em>Max Shock</em>). Per aggiornare i nomi di V2–V5 usa <strong>Rinomina scarpe</strong> in alto.</p>
+            <p>Solo osservazioni visive pulite ricavate dai fotogrammi al massimo carico (<em>Max Shock</em>). Per modificare i nomi (es. il modello esatto della New Balance verde lime o della Brooks &ldquo;Spinta&rdquo;) usa <strong>Rinomina scarpe</strong> in alto.</p>
           </div>
         </div>
         <div class="table-wrap">
