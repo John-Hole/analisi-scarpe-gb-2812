@@ -374,7 +374,7 @@ window.GAIT_DATA = {
     {
       "id": "V2_bianche_azzurre",
       "name": "Brooks Adrenaline GTS 26 (Bianca/Azzurra)",
-      "short_name": "Brooks Adrenaline GTS 26",
+      "short_name": "Adrenaline GTS 26",
       "file": "20261228_183619.mp4",
       "video_url": "https://drive.google.com/file/d/1IMt4rsStAtgmpAlDq_io_ThEEHI8XxSW/view",
       "accent": "#2563eb",
@@ -744,7 +744,7 @@ window.GAIT_DATA = {
     {
       "id": "V3_lime_verdi",
       "name": "New Balance (Verde Lime — modello da confermare)",
-      "short_name": "New Balance (Lime)",
+      "short_name": "NB (Lime)",
       "file": "20261228_184053.mp4",
       "video_url": "https://drive.google.com/file/d/1NK7MQeyvwl3pzbsLVdoaugoK04WzlaEo/view",
       "accent": "#65a30d",
@@ -1114,7 +1114,7 @@ window.GAIT_DATA = {
     {
       "id": "V4_rosse",
       "name": "Saucony Endorphin Speed 5 (Rossa Fluo)",
-      "short_name": "Saucony Endorphin Speed 5",
+      "short_name": "Endorphin Speed 5",
       "file": "20261228_184850.mp4",
       "video_url": "https://drive.google.com/file/d/1tYbR0MkC41eX6F667km8pZOVaMZqwobA/view",
       "accent": "#dc2626",
